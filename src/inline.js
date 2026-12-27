@@ -5,7 +5,7 @@ export const SAMPLE_LIMIT = 40; // CSP3 4.2.3: a sample is the first 40 characte
 export const sha256 = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
 
 /** True when the sample may be only the start of the block, so hashing it would be meaningless. */
-export const isTruncated = (sample) => [...sample].length >= SAMPLE_LIMIT || sample.length >= SAMPLE_LIMIT || sample.endsWith('鈥�');
+export const isTruncated = (sample) => [...sample].length >= SAMPLE_LIMIT || sample.length >= SAMPLE_LIMIT || sample.endsWith('…');
 
 const TAGS = /<!--[\s\S]*?-->|<(script|style)\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)<\/\1\s*>/gi;
 
@@ -22,7 +22,7 @@ export function inlineBlocks(html, file = null) {
 
 /** Chromium trims whitespace before sampling, others may not, so compare trimmed text. */
 export function matchBlocks(blocks, kind, sample) {
-  const wanted = sample.replace(/鈥�$/, '').replace(/\r\n?/g, '\n').trim();
+  const wanted = sample.replace(/…$/, '').replace(/\r\n?/g, '\n').trim();
   if (!wanted) return [];
   return blocks.filter((b) => {
     if (b.kind !== kind) return false;
